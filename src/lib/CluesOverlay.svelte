@@ -55,20 +55,20 @@
 <!-- Figma frame `Clues` (node 13:142) is 1920x770 — unlike the confirm and
      feedback panels this one still spans the full bottom-area. -->
 <div class="clues">
-  <h2 class="title">Tips for<br />Fluke<br />Matching</h2>
+  <h2 class="title">Tips for<br /> Fluke<br /> Matching</h2>
 
   {#each ROWS as row}
-    <p class="label" style="top:{row.labelTop}px;">{row.label}</p>
-    <div class="rule" style="top:{row.ruleTop}px;"></div>
+    <p class="label" style="--top:{row.labelTop}px;">{row.label}</p>
+    <div class="rule" style="--top:{row.ruleTop}px;"></div>
     <p
       class="body"
-      style="top:{row.textTop}px; left:{row.textLeft}px; width:{row.textWidth}px;"
+      style="--top:{row.textTop}px; --left:{row.textLeft}px; --width:{row.textWidth}px;"
     >{row.text}</p>
 
     {#each row.images as img, i}
       <img
         class="shot"
-        style="top:{row.imgTop}px; left:{IMG_LEFT[i]}px; height:{row.imgHeight}px;"
+        style="--top:{row.imgTop}px; --left:{IMG_LEFT[i]}px; --height:{row.imgHeight}px;"
         src="{ASSETS_BASE}/{img}"
         alt=""
       />
@@ -106,8 +106,11 @@
     white-space: nowrap;
   }
 
+  /* Per-row geometry arrives as custom properties rather than inline styles,
+     so the mobile layout below can ignore it. */
   .label {
     position: absolute;
+    top: var(--top);
     left: 564px;
     margin: 0;
     font-size: 48px;
@@ -119,6 +122,7 @@
   /* Figma draws these as 2px vector strokes; a border is the same thing. */
   .rule {
     position: absolute;
+    top: var(--top);
     left: 564px;
     width: 1237px;
     border-top: 2px solid var(--clues-accent);
@@ -126,6 +130,9 @@
 
   .body {
     position: absolute;
+    top: var(--top);
+    left: var(--left);
+    width: var(--width);
     margin: 0;
     font-size: 24px;
     line-height: normal;
@@ -135,6 +142,9 @@
 
   .shot {
     position: absolute;
+    top: var(--top);
+    left: var(--left);
+    height: var(--height);
     width: 250px;
     object-fit: cover;
   }
@@ -160,5 +170,68 @@
 
   .btn-close:hover {
     color: #fff;
+  }
+
+  /* No mobile frame for Clues: a full-screen scrolling sheet, rows stacked,
+     the two photos side by side. */
+  @media (max-width: 900px), (orientation: portrait) {
+    .clues {
+      position: fixed;
+      inset: 0;
+      width: auto;
+      height: auto;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      align-content: start;
+      padding: 15px 19px 32px;
+      box-sizing: border-box;
+    }
+
+    .title,
+    .label,
+    .rule,
+    .body {
+      position: static;
+      grid-column: 1 / -1;
+      width: auto;
+    }
+
+    .title {
+      padding-right: 48px; /* clear of the close button */
+      font-size: 36px;
+      white-space: normal;
+    }
+
+    .title br {
+      display: none;
+    }
+
+    .label {
+      margin-top: 16px;
+      font-size: 28px;
+    }
+
+    .body {
+      font-size: 16px;
+      text-align: left;
+    }
+
+    .shot {
+      position: static;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 250 / 155;
+    }
+
+    .btn-close {
+      position: fixed;
+      left: auto;
+      right: 19px;
+      top: 15px;
+      width: 40px;
+      height: 40px;
+    }
   }
 </style>

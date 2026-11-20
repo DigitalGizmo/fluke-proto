@@ -14,7 +14,7 @@
 <button
   class="tail-option"
   class:ruled-out={ruledOut}
-  style="left:{left}px; top:{top}px;"
+  style="--left:{left}px; --top:{top}px;"
   disabled={ruledOut || inert}
   onclick={() => onSelect(option.id)}
 >
@@ -22,8 +22,12 @@
 </button>
 
 <style>
+  /* Desktop slot position arrives as custom properties rather than inline
+     left/top, so the mobile grid below can ignore it. */
   .tail-option {
     position: absolute;
+    left: var(--left);
+    top: var(--top);
     width: 418px;
     height: 229px;
     padding: 0;
@@ -46,5 +50,17 @@
   .tail-option.ruled-out img {
     filter: grayscale(1);
     opacity: 0.35;
+  }
+
+  /* Mobile: a cell in ChallengeScreen's 2-column grid, 200x110 in the comp. */
+  @media (max-width: 900px), (orientation: portrait) {
+    .tail-option {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 200 / 110;
+    }
   }
 </style>

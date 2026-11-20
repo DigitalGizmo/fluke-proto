@@ -1,6 +1,8 @@
 <script>
   // Figma frame "web welcome" (node 377:6) — the non-attract entry screen, and
   // where "Start Over" lands on web builds.
+  import { GAME_INTRO } from './copy.js';
+
   let { onBegin } = $props();
 
   const ASSETS_BASE = import.meta.env.VITE_IMAGE_BASE;
@@ -15,7 +17,13 @@
   <h1>Fluke Matching Game</h1>
 
   <div class="plate">
-    <p>Test your ability<br />to match whales’ tails and<br />recognize individual humpbacks.</p>
+    <div class="plate-text">
+      <!-- Mobile only: the mobile design moves the intro here from the challenge screen. -->
+      <p class="intro">{GAME_INTRO}</p>
+      <!-- Space after each <br>: collapses on desktop, keeps words apart on
+           mobile where the breaks are hidden. -->
+      <p>Test your ability<br /> to match whales’ tails and<br /> recognize individual humpbacks.</p>
+    </div>
     <span class="start">Let’s start!</span>
   </div>
 </div>
@@ -89,5 +97,74 @@
 
   .welcome:hover .plate {
     background: var(--btn-bg);
+  }
+
+  .intro {
+    display: none;
+  }
+
+  /* Figma frame "mobile welcome" (593:2), 402 wide. */
+  @media (max-width: 900px), (orientation: portrait) {
+    .welcome {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+
+    h1 {
+      order: -1;
+      position: static;
+      padding: 15px 19px 24px;
+      font-size: 36px;
+      text-align: center;
+      white-space: normal;
+    }
+
+    .bg-frame {
+      position: static;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 402 / 217;
+    }
+
+    .bg-frame img {
+      position: static;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Only the copy keeps the panel color; "Let's start!" sits below it. */
+    .plate {
+      display: contents;
+    }
+
+    .plate-text {
+      padding: 14px 19px 15px;
+      background: var(--navy-panel);
+      font-size: 20px;
+      line-height: 24px;
+    }
+
+    .plate p {
+      margin: 0;
+    }
+
+    .plate p br {
+      display: none;
+    }
+
+    .intro {
+      display: block;
+    }
+
+    .start {
+      position: static;
+      transform: none;
+      align-self: center;
+      margin-top: 16px;
+      font-size: 32px;
+    }
   }
 </style>

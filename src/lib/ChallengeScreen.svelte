@@ -1,14 +1,14 @@
 <script>
   import TailOption from './TailOption.svelte';
+  import { GAME_INTRO } from './copy.js';
 
-  let { challenge, disabledOptionIds, onSelect, onClues, overlayOpen = false } = $props();
+  // `panel` is the confirm/feedback overlay, rendered inside the option grid.
+  let { challenge, disabledOptionIds, onSelect, onClues, overlayOpen = false, panel } = $props();
 
   const ASSETS_BASE = import.meta.env.VITE_IMAGE_BASE;
 
   // Copy read from the Figma challenge#1 / challenge#2 text layers.
   const GAME_TITLE = 'Fluke Matching Game';
-  const GAME_INTRO =
-    'Humpback whales have unique patterns of black and white pigmentation and scars on the undersides of their flukes, or tails. Like human finger-prints, no two whales flukes have the same pattern. When deciding on a name for a whale, scientists find inspiration in the unique pattern on the whale’s fluke.' ;
   const GAME_SUBINTRO =
     'Try to match the fluke patterns and learn these whales’ names. ' +
     'There are four challenges. Tap the whale tail below that you think matches the tail on the left.';
@@ -28,6 +28,9 @@
   ];
 </script>
 
+<!-- Unstyled on desktop (children position against the stage); the flowing
+     column on mobile. -->
+<div class="challenge">
 <h1 class="game-title">{GAME_TITLE}</h1>
 <p class="game-intro">{GAME_INTRO}</p>
 <p class="game-subintro">{GAME_SUBINTRO}</p>
@@ -42,16 +45,22 @@
   <p class="challenge-label">{challenge.title}</p>
   <p class="photo-credit">All photos courtesy of the Center for Coastal Studies under NMFS ESA-MMPA permits 16325, 633-1483, 21485, 27984</p>
 
-  {#each challenge.options as option, i (option.id)}
-    <TailOption
-      {option}
-      left={OPTION_POS[i].left}
-      top={OPTION_POS[i].top}
-      ruledOut={disabledOptionIds.includes(option.id)}
-      inert={overlayOpen}
-      {onSelect}
-    />
-  {/each}
+  <div class="options">
+    <div class="tiles">
+      {#each challenge.options as option, i (option.id)}
+        <TailOption
+          {option}
+          left={OPTION_POS[i].left}
+          top={OPTION_POS[i].top}
+          ruledOut={disabledOptionIds.includes(option.id)}
+          inert={overlayOpen}
+          {onSelect}
+        />
+      {/each}
+    </div>
+    {@render panel?.()}
+  </div>
+</div>
 </div>
 
 <style>
@@ -166,5 +175,94 @@
     font-size: 18px;
     line-height: normal;
     color: #a0bcc7;
+  }
+
+  /* Figma frame "mobile challenge" (593:11), 402 wide. */
+  @media (max-width: 900px), (orientation: portrait) {
+    .challenge {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      background: var(--navy-panel);
+    }
+
+    .challenge > * {
+      position: static;
+      width: auto;
+      height: auto;
+    }
+
+    .game-title {
+      padding: 5px 19px 0;
+      background: var(--navy-deep);
+      font-size: 36px;
+      color: #fff;
+      white-space: normal;
+    }
+
+    /* The intro paragraph moves to the mobile welcome screen. */
+    .game-intro,
+    .tap-prompt {
+      display: none;
+    }
+
+    .game-subintro {
+      padding: 0 19px 8px;
+      background: var(--navy-deep);
+      font-size: 16px;
+      line-height: normal;
+    }
+
+    /* Let the panel's children join the column directly. */
+    .bottom-area {
+      display: contents;
+    }
+
+    .flame {
+      position: static;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 402 / 217;
+    }
+
+    .challenge-label {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 3px 19px 0;
+      font-size: 14px;
+    }
+
+    /* One cell holding the tile grid, with the confirm/feedback panel stacked
+       on top in the same cell — so the panel covers the tiles, and the cell
+       grows if the panel's copy runs longer than the tiles are tall. */
+    .options {
+      display: grid;
+      margin-top: 29px;
+    }
+
+    .tiles {
+      grid-area: 1 / 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .btn-clues {
+      order: 1;
+      align-self: flex-end;
+      width: 180px;
+      height: 48px;
+      margin: 77px 19px 0;
+      font-size: 16px;
+    }
+
+    /* Not in the mobile comp, but the permit credit has to stay on the page. */
+    .photo-credit {
+      order: 2;
+      position: static;
+      height: auto;
+      padding: 17px 19px;
+      font-size: 12px;
+    }
   }
 </style>

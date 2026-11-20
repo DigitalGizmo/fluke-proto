@@ -10,18 +10,30 @@
   let { image, highlight = null, children } = $props();
 
   const ASSETS_BASE = import.meta.env.VITE_IMAGE_BASE;
+
+  // Highlight coordinates are authored in the desktop flame's pixels; turning
+  // them into percentages of that box lets the same ring track the image when
+  // it shrinks to mobile width.
+  const FLAME_W = 880;
+  const FLAME_H = 480;
+  let ring = $derived(
+    highlight && {
+      left: ((highlight.left - 34) / FLAME_W) * 100,
+      top: ((highlight.top - 30) / FLAME_H) * 100,
+      size: (highlight.size / FLAME_W) * 100,
+    }
+  );
 </script>
 
 <div class="panel">
   <div class="flame">
     <img src="{ASSETS_BASE}/{image}" alt="" />
 
-    {#if highlight}
+    {#if ring}
       <!-- Orange ring calling out the marking the whale is named for. -->
       <svg
         class="ring"
-        style="left:{highlight.left - 34}px; top:{highlight.top - 30}px;
-               width:{highlight.size}px; height:{highlight.size}px;"
+        style="left:{ring.left}%; top:{ring.top}%; width:{ring.size}%;"
         viewBox="0 0 110 110"
         fill="none"
         aria-hidden="true"
@@ -37,10 +49,12 @@
 </div>
 
 <style>
+  /* Positioned against ChallengeScreen's bottom-area (which starts at y=310),
+     not the stage. */
   .panel {
     position: absolute;
     left: 984px;
-    top: 310px;
+    top: 0;
     width: 940px;
     height: 770px;
     background: #3f697d;
@@ -67,6 +81,7 @@
   .ring {
     position: absolute;
     display: block;
+    aspect-ratio: 1;
   }
 
   .body {
@@ -81,5 +96,35 @@
     justify-content: flex-start;
     padding-top: 1em;
     box-sizing: border-box;
+  }
+
+  /* Figma frame "mobile challenge-opt1" (594:56): the panel shares
+     ChallengeScreen's .options cell with the tiles and sits on top of them. */
+  @media (max-width: 900px), (orientation: portrait) {
+    .panel {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: auto;
+      height: auto;
+      grid-area: 1 / 1;
+      background: var(--panel);
+    }
+
+    .flame {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 402 / 217;
+    }
+
+    .body {
+      position: static;
+      width: auto;
+      height: auto;
+      padding: 10px 11px 28px;
+    }
   }
 </style>

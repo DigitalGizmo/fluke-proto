@@ -9,7 +9,11 @@
 
 <OverlayPanel {image}>
   {#snippet children()}
-    <p class="question">Is this the same whale as the whale to the left?</p>
+    <!-- On mobile the target sits above the panel, not to its left. -->
+    <p class="question">
+      <span class="desktop">Is this the same whale as the whale to the left?</span>
+      <span class="mobile">Is this the same whale as the whale above?</span>
+    </p>
 
     <div class="actions">
       <button onclick={() => onAnswer(true)}>Yes, this is the whale</button>
@@ -44,5 +48,36 @@
     color: var(--btn-light-text);
     font-size: 24px;
     line-height: normal;
+  }
+
+  .mobile {
+    display: none;
+  }
+
+  /* Figma frame "mobile challenge-opt1" (594:56). */
+  @media (max-width: 900px), (orientation: portrait) {
+    .desktop {
+      display: none;
+    }
+
+    .mobile {
+      display: inline;
+    }
+
+    .question {
+      width: auto;
+      font-size: 16px;
+    }
+
+    .actions {
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .actions button {
+      width: 180px;
+      height: 42px;
+      font-size: 16px;
+    }
   }
 </style>

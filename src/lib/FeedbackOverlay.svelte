@@ -64,4 +64,20 @@
     font-size: 24px;
     line-height: normal;
   }
+
+  /* No mobile frame for feedback; sized to match the mobile confirm panel. */
+  @media (max-width: 900px), (orientation: portrait) {
+    .copy {
+      width: auto;
+      font-size: 16px;
+      line-height: 20px;
+    }
+
+    .action {
+      width: 180px;
+      height: 42px;
+      margin-top: 14px;
+      font-size: 16px;
+    }
+  }
 </style>

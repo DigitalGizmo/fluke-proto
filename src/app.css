@@ -49,6 +49,13 @@
   --stage-h: 1080;
 }
 
+/* MOBILE BREAKPOINT — CSS can't share a media query through a variable, so
+   this exact query is repeated in each component's <style>:
+     @media (max-width: 900px), (orientation: portrait)
+   Below it, <Stage> stops scaling the 1920x1080 canvas and the components drop
+   their absolute Figma coordinates for the flowing "mobile" frames (402 wide).
+   A landscape 1920x1080 kiosk can never match it. */
+
 body {
   padding: 0;
   margin: 0;
@@ -56,11 +63,8 @@ body {
   background: #000;
 }
 
-#app {
-  height: 100vh;
-  width: 100vw;
-  overflow: hidden;
-}
+/* Height and clipping live on <Stage>'s .viewport, so the mobile layout can
+   let the page scroll. */
 
 button {
   font-family: inherit;

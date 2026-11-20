@@ -128,7 +128,8 @@
   });
 </script>
 
-<Stage>
+<!-- 310 = top of the challenge screen's bottom-area panel in the comp. -->
+<Stage split={screen === 'challenge' ? 310 : null} fluid={screen !== 'attract'}>
   {#if screen === 'attract'}
     <Attract onBegin={() => { screen = 'challenge'; resetChallenge(); resetTimeout(); }} />
   {:else if screen === 'welcome'}
@@ -140,20 +141,24 @@
       onSelect={selectOption}
       onClues={() => (cluesOpen = true)}
       overlayOpen={phase !== null}
-    />
-
-    {#if phase === 'confirm'}
-      <ConfirmOverlay image={selectedOption.imageName} onAnswer={answer} />
-    {:else if phase === 'feedback'}
-      <FeedbackOverlay
-        image={selectedOption.imageName}
-        {isCorrectFluke}
-        {saidYes}
-        reveal={challenge.correctReveal}
-        buttonLabel={feedbackButtonLabel}
-        onAction={feedbackAction}
-      />
-    {/if}
+    >
+      <!-- Rendered inside the option grid so that on mobile the panel takes
+           the grid's place in the page flow. -->
+      {#snippet panel()}
+        {#if phase === 'confirm'}
+          <ConfirmOverlay image={selectedOption.imageName} onAnswer={answer} />
+        {:else if phase === 'feedback'}
+          <FeedbackOverlay
+            image={selectedOption.imageName}
+            {isCorrectFluke}
+            {saidYes}
+            reveal={challenge.correctReveal}
+            buttonLabel={feedbackButtonLabel}
+            onAction={feedbackAction}
+          />
+        {/if}
+      {/snippet}
+    </ChallengeScreen>
 
     {#if cluesOpen}
       <CluesOverlay onClose={() => (cluesOpen = false)} />
