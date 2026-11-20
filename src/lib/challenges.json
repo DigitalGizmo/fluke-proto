@@ -1,7 +1,6 @@
 [
   {
     "slug": "whale1",
-    "title": "Whale Challenge 1 of 4",
     "correctOptionId": "opt1",
     "targetImage": "whale1/target.jpg",
     "options": [
@@ -44,7 +43,6 @@
   },
   {
     "slug": "whale2",
-    "title": "Whale Challenge 2 of 4",
     "correctOptionId": "opt2",
     "targetImage": "whale2/target.jpg",
     "options": [
@@ -87,7 +85,6 @@
   },
   {
     "slug": "whale3",
-    "title": "Whale Challenge 3 of 4",
     "correctOptionId": "opt5",
     "targetImage": "whale3/target.JPG",
     "options": [
@@ -130,7 +127,6 @@
   },
   {
     "slug": "whale4",
-    "title": "Whale Challenge 4 of 4",
     "correctOptionId": "opt4",
     "targetImage": "whale4/target.JPG",
     "options": [

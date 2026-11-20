@@ -3,7 +3,16 @@
   import { GAME_INTRO } from './copy.js';
 
   // `panel` is the confirm/feedback overlay, rendered inside the option grid.
-  let { challenge, disabledOptionIds, onSelect, onClues, overlayOpen = false, panel } = $props();
+  let {
+    challenge,
+    challengeNumber,
+    challengeCount,
+    disabledOptionIds,
+    onSelect,
+    onClues,
+    overlayOpen = false,
+    panel,
+  } = $props();
 
   const ASSETS_BASE = import.meta.env.VITE_IMAGE_BASE;
 
@@ -11,7 +20,7 @@
   const GAME_TITLE = 'Fluke Matching Game';
   const GAME_SUBINTRO =
     'Try to match the fluke patterns and learn these whales’ names. ' +
-    'There are four challenges. Tap the whale tail below that you think matches the tail on the left.';
+    'There are four challenges. Tap the whale tail option that you think matches the challenge whale’s tail.';
   const TAP_PROMPT = '';
 
   // Option slots, relative to .bottom-area. Row-major, matching challenge#2 —
@@ -19,12 +28,12 @@
   // as a stray rearrangement rather than intent, and row-major is what the
   // existing correctOptionId values were verified against.
   const OPTION_POS = [
-    { left: 1003, top: 32 },
-    { left: 1430, top: 32 },
-    { left: 1003, top: 269 },
-    { left: 1430, top: 269 },
-    { left: 1003, top: 507 },
-    { left: 1430, top: 507 },
+    { left: 1003, top: 49 },
+    { left: 1430, top: 49 },
+    { left: 1003, top: 286 },
+    { left: 1430, top: 286 },
+    { left: 1003, top: 524 },
+    { left: 1430, top: 524 },
   ];
 </script>
 
@@ -38,13 +47,20 @@
 <button class="btn-clues" onclick={onClues}>Tips for Matching</button>
 
 <div class="bottom-area">
+  <!-- Figma: "CHALLENGE WHALE" in caps, the count in normal case. -->
+  <p class="challenge-label">
+    <span class="caps">Challenge Whale</span> {challengeNumber} of {challengeCount}
+  </p>
+
   <div class="flame">
     <img src="{ASSETS_BASE}/{challenge.targetImage}" alt="The whale fluke to match" />
   </div>
 
-  <p class="challenge-label">{challenge.title}</p>
   <p class="photo-credit">All photos courtesy of the Center for Coastal Studies under NMFS ESA-MMPA permits 16325, 633-1483, 21485, 27984</p>
 
+  <!-- Unstyled on desktop; the lighter panel behind label + grid on mobile. -->
+  <div class="options-group">
+  <p class="options-label">Options</p>
   <div class="options">
     <div class="tiles">
       {#each challenge.options as option, i (option.id)}
@@ -59,6 +75,7 @@
       {/each}
     </div>
     {@render panel?.()}
+  </div>
   </div>
 </div>
 </div>
@@ -140,7 +157,7 @@
   .flame {
     position: absolute;
     left: 68px;
-    top: 32px;
+    top: 49px;
     width: 892px;
     height: 482px;
   }
@@ -152,18 +169,30 @@
     object-fit: cover;
   }
 
-  .challenge-label {
+  .challenge-label,
+  .options-label {
     position: absolute;
-    left: 68px;
-    top: 520px;
+    top: 10px;
     width: 424px;
     height: 31px;
     margin: 0;
-    font-size: 20px;
+    font-size: 24px;
     line-height: normal;
     color: #fff;
-    text-transform: uppercase;
     letter-spacing: 0.075em;
+  }
+
+  .challenge-label {
+    left: 68px;
+  }
+
+  .options-label {
+    left: 1003px;
+  }
+
+  .caps,
+  .options-label {
+    text-transform: uppercase;
   }
 
   .photo-credit {
@@ -225,12 +254,33 @@
       aspect-ratio: 402 / 217;
     }
 
-    .challenge-label {
+    /* Mobile labels are plain sentence case, no tracking. */
+    .challenge-label,
+    .options-label {
       position: static;
       width: auto;
       height: auto;
-      margin: 3px 19px 0;
       font-size: 14px;
+      letter-spacing: normal;
+    }
+
+    .caps,
+    .options-label {
+      text-transform: none;
+    }
+
+    .challenge-label {
+      margin: 7px 19px 6px;
+    }
+
+    .options-group {
+      margin-top: 12px;
+      padding-top: 4px;
+      background: var(--panel);
+    }
+
+    .options-label {
+      margin: 0 19px 6px;
     }
 
     /* One cell holding the tile grid, with the confirm/feedback panel stacked
@@ -238,7 +288,6 @@
        grows if the panel's copy runs longer than the tiles are tall. */
     .options {
       display: grid;
-      margin-top: 29px;
     }
 
     .tiles {
@@ -252,7 +301,7 @@
       align-self: flex-end;
       width: 180px;
       height: 48px;
-      margin: 77px 19px 0;
+      margin: 57px 19px 0;
       font-size: 16px;
     }
 

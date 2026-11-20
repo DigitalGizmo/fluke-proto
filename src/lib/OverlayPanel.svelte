@@ -63,10 +63,11 @@
     z-index: 10;
   }
 
+  /* top matches the target fluke's (ChallengeScreen .flame) so the two sit level. */
   .flame {
     position: absolute;
     left: 24px;
-    top: 32px;
+    top: 49px;
     width: 880px;
     height: 480px;
   }
@@ -87,9 +88,9 @@
   .body {
     position: absolute;
     left: 0;
-    top: 505px;
+    top: 522px; /* follows the fluke down by the same 17px */
     width: 951px;
-    height: 265px;
+    height: 248px;
     display: flex;
     flex-direction: column;
     align-items: center;

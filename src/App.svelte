@@ -137,6 +137,8 @@
   {:else}
     <ChallengeScreen
       {challenge}
+      challengeNumber={currentChallengeIndex + 1}
+      challengeCount={challenges.length}
       {disabledOptionIds}
       onSelect={selectOption}
       onClues={() => (cluesOpen = true)}
