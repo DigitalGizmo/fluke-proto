@@ -9,6 +9,8 @@
     disabledOptionIds,
     onSelect,
     onClues,
+    // Kiosk/review only (App passes it when the attract loop is on).
+    onStartOver = null,
     overlayOpen = false,
     panel,
   } = $props();
@@ -43,6 +45,9 @@
 <p class="game-subintro">{GAME_SUBINTRO}</p>
 <p class="tap-prompt">{TAP_PROMPT}</p>
 <button class="btn-clues" onclick={onClues}>Tips for Matching</button>
+{#if onStartOver}
+  <button class="btn-clues btn-start-over" onclick={onStartOver}>Start Over</button>
+{/if}
 
 <div class="bottom-area">
   <!-- Figma: "CHALLENGE WHALE" in caps, the count in normal case. -->
@@ -116,10 +121,11 @@
     color: #fff;
   }
 
+  /* top: level with the cap height of the 72px title (its box starts at 20). */
   .btn-clues {
     position: absolute;
     left: 1666px;
-    top: 20px;
+    top: 46px;
     width: 220px;
     height: 59px;
     background: var(--btn-bg);
@@ -128,6 +134,11 @@
     color: #fff;
     font-size: 24px;
     line-height: normal;
+  }
+
+  /* Same look as Tips, stacked 12px below it. */
+  .btn-start-over {
+    top: 117px;
   }
 
   .bottom-area {
@@ -286,6 +297,10 @@
       height: 48px;
       margin: 57px 19px 0;
       font-size: 16px;
+    }
+
+    .btn-start-over {
+      margin-top: 12px;
     }
 
     /* Not in the mobile comp, but the permit credit has to stay on the page. */

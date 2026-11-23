@@ -142,6 +142,7 @@
       {disabledOptionIds}
       onSelect={selectOption}
       onClues={() => (cluesOpen = true)}
+      onStartOver={isAttract ? goHome : null}
       overlayOpen={phase !== null}
     >
       <!-- Rendered inside the option grid so that on mobile the panel takes
