@@ -18,7 +18,6 @@
 
   <div class="plate">
     <div class="plate-text">
-      <!-- Mobile only: the mobile design moves the intro here from the challenge screen. -->
       <p class="intro">{GAME_INTRO}</p>
       <!-- Space after each <br>: collapses on desktop, keeps words apart on
            mobile where the breaks are hidden. -->
@@ -66,14 +65,22 @@
     white-space: nowrap;
   }
 
+  /* Not in Figma: the comp's 728x239 plate held only the invitation and
+     "Let's start!". With the intro paragraph added it is widened (still
+     centered, same top) and sized to its content. Kept in step with Attract's
+     .tap-plate. */
   .plate {
     position: absolute;
-    left: 596px;
+    left: 460px;
     top: 268px;
-    width: 728px;
-    height: 239px;
+    width: 1000px;
+    box-sizing: border-box;
+    padding: 28px 48px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
     background: var(--navy-panel);
-    overflow: hidden;
     text-align: center;
     color: #fff;
     font-size: 36px;
@@ -82,25 +89,28 @@
     transition: background 0.2s ease;
   }
 
+  .plate-text {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
   .plate p {
-    margin: 13px 0 0;
+    margin: 0;
+  }
+
+  .intro {
+    font-size: 28px;
+    line-height: 36px;
   }
 
   .start {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    top: 171px;
     text-decoration: underline;
     white-space: nowrap;
   }
 
   .welcome:hover .plate {
     background: var(--btn-bg);
-  }
-
-  .intro {
-    display: none;
   }
 
   /* Figma frame "mobile welcome" (593:2), 402 wide. */
@@ -141,6 +151,7 @@
     }
 
     .plate-text {
+      display: block;
       padding: 14px 19px 15px;
       background: var(--navy-panel);
       font-size: 20px;
@@ -151,12 +162,13 @@
       margin: 0;
     }
 
-    .plate p br {
-      display: none;
+    .intro {
+      font-size: inherit;
+      line-height: inherit;
     }
 
-    .intro {
-      display: block;
+    .plate p br {
+      display: none;
     }
 
     .start {

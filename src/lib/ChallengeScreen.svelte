@@ -1,6 +1,5 @@
 <script>
   import TailOption from './TailOption.svelte';
-  import { GAME_INTRO } from './copy.js';
 
   // `panel` is the confirm/feedback overlay, rendered inside the option grid.
   let {
@@ -41,7 +40,6 @@
      column on mobile. -->
 <div class="challenge">
 <h1 class="game-title">{GAME_TITLE}</h1>
-<p class="game-intro">{GAME_INTRO}</p>
 <p class="game-subintro">{GAME_SUBINTRO}</p>
 <p class="tap-prompt">{TAP_PROMPT}</p>
 <button class="btn-clues" onclick={onClues}>Tips for Matching</button>
@@ -94,25 +92,12 @@
     white-space: nowrap;
   }
 
-  .game-intro {
+  /* Sits where the intro paragraph was (now on the start screen). */
+  .game-subintro {
     position: absolute;
     left: 75px;
     top: 116px;
     width: 874px;
-    height: 170px;
-    margin: 0;
-    font-size: 28px;
-    line-height: 36px;
-    font-weight: 400;
-    color: var(--text-pale);
-  }
-
-  .game-subintro {
-    position: absolute;
-    left: 1003px;
-    top: 116px;
-    width: 810px;
-    height: 68px;
     margin: 0;
     font-size: 28px;
     line-height: 36px;
@@ -229,8 +214,6 @@
       white-space: normal;
     }
 
-    /* The intro paragraph moves to the mobile welcome screen. */
-    .game-intro,
     .tap-prompt {
       display: none;
     }
