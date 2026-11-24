@@ -1,7 +1,7 @@
 <script>
   // Figma frame "web welcome" (node 377:6) — the non-attract entry screen, and
   // where "Start Over" lands on web builds.
-  import { GAME_INTRO } from './copy.js';
+  import { START_PARAGRAPHS, START_CTA } from './copy.js';
 
   let { onBegin } = $props();
 
@@ -17,13 +17,12 @@
   <h1>Fluke Matching Game</h1>
 
   <div class="plate">
-    <div class="plate-text">
-      <p class="intro">{GAME_INTRO}</p>
-      <!-- Space after each <br>: collapses on desktop, keeps words apart on
-           mobile where the breaks are hidden. -->
-      <p>Test your ability<br /> to match whales’ tails and<br /> recognize individual humpbacks.</p>
-    </div>
-    <span class="start">Let’s start!</span>
+    {#each START_PARAGRAPHS as paragraph, i}
+      <p>
+        {paragraph}
+        {#if i === START_PARAGRAPHS.length - 1}<span class="cta">{START_CTA}</span>{/if}
+      </p>
+    {/each}
   </div>
 </div>
 
@@ -65,8 +64,8 @@
     white-space: nowrap;
   }
 
-  /* Not in Figma: the comp's 728x239 plate held only the invitation and
-     "Let's start!". With the intro paragraph added it is widened (still
+  /* Not in Figma: the comp's 728x239 plate held a short invitation and
+     "Let's start!". Now it holds the start copy, so it is widened (still
      centered, same top) and sized to its content. Kept in step with Attract's
      .tap-plate. */
   .plate {
@@ -75,10 +74,9 @@
     top: 268px;
     width: 1000px;
     box-sizing: border-box;
-    padding: 28px 48px 24px;
+    padding: 28px 48px;
     display: flex;
     flex-direction: column;
-    align-items: center;
     gap: 20px;
     background: var(--navy-panel);
     text-align: center;
@@ -89,22 +87,11 @@
     transition: background 0.2s ease;
   }
 
-  .plate-text {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
   .plate p {
     margin: 0;
   }
 
-  .intro {
-    font-size: 28px;
-    line-height: 36px;
-  }
-
-  .start {
+  .cta {
     text-decoration: underline;
     white-space: nowrap;
   }
@@ -145,38 +132,13 @@
       object-fit: cover;
     }
 
-    /* Only the copy keeps the panel color; "Let's start!" sits below it. */
     .plate {
-      display: contents;
-    }
-
-    .plate-text {
-      display: block;
+      position: static;
+      width: auto;
+      gap: 12px;
       padding: 14px 19px 15px;
-      background: var(--navy-panel);
       font-size: 20px;
       line-height: 24px;
-    }
-
-    .plate p {
-      margin: 0;
-    }
-
-    .intro {
-      font-size: inherit;
-      line-height: inherit;
-    }
-
-    .plate p br {
-      display: none;
-    }
-
-    .start {
-      position: static;
-      transform: none;
-      align-self: center;
-      margin-top: 16px;
-      font-size: 32px;
     }
   }
 </style>

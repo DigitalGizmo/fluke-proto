@@ -1,5 +1,10 @@
-// The intro paragraph, shown in the start-screen box (attract and web welcome,
-// desktop and mobile). Not part of the Figma comps for desktop — moved there
-// from the challenge header by request.
-export const GAME_INTRO =
-  'Humpback whales have unique patterns of black and white pigmentation and scars on the undersides of their flukes, or tails. Like human finger-prints, no two whales flukes have the same pattern. When deciding on a name for a whale, scientists find inspiration in the unique pattern on the whale’s fluke.';
+// The start-screen box copy (attract and web welcome, desktop and mobile), one
+// entry per paragraph. Not from the Figma comps — supplied directly.
+export const START_PARAGRAPHS = [
+  'Humpback whales have unique patterns on the undersides of their flukes, or tails. Like human finger-prints, no two whales have the same pattern. Scientists use these patterns for inspiration when naming whales.',
+  'Try to match whales’ tails and identify individual humpbacks.',
+];
+
+// Appended to the last paragraph, underlined. Stands in for the old
+// "Tap to Begin" / "Let's start!"; the whole screen is the tap target.
+export const START_CTA = 'Let’s begin!';

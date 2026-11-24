@@ -1,6 +1,6 @@
 <script>
   import { onMount, onDestroy } from 'svelte';
-  import { GAME_INTRO } from './copy.js';
+  import { START_PARAGRAPHS, START_CTA } from './copy.js';
 
   let { onBegin } = $props();
 
@@ -43,8 +43,12 @@
   <h1>Fluke Matching Game</h1>
 
   <div class="tap-plate">
-    <p class="intro">{GAME_INTRO}</p>
-    <span>Tap to Begin</span>
+    {#each START_PARAGRAPHS as paragraph, i}
+      <p>
+        {paragraph}
+        {#if i === START_PARAGRAPHS.length - 1}<span class="cta">{START_CTA}</span>{/if}
+      </p>
+    {/each}
   </div>
 </div>
 
@@ -92,35 +96,33 @@
     white-space: nowrap;
   }
 
-  /* Not in Figma: the comp's 728x138 plate held only "Tap to Begin". With the
-     intro paragraph added it is widened (still centered, same top) and sized
-     to its content. Kept in step with WebWelcome's .plate. */
+  /* Not in Figma: the comp's 728x138 plate held only "Tap to Begin". Now it
+     holds the start copy, so it is widened (still centered, same top) and
+     sized to its content. Kept in step with WebWelcome's .plate. */
   .tap-plate {
     position: absolute;
     left: 460px;
     top: 268px;
     width: 1000px;
     box-sizing: border-box;
-    padding: 28px 48px 20px;
+    padding: 28px 48px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 12px;
+    gap: 20px;
     background: var(--navy-panel);
     color: #fff;
     text-align: center;
+    font-size: 36px;
+    line-height: normal;
     transition: background 0.2s ease;
   }
 
-  .intro {
+  .tap-plate p {
     margin: 0;
-    font-size: 28px;
-    line-height: 36px;
   }
 
-  .tap-plate span {
-    font-size: 72px;
-    line-height: normal;
+  .cta {
+    text-decoration: underline;
     white-space: nowrap;
   }
 
