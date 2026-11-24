@@ -248,7 +248,8 @@
       aspect-ratio: 402 / 217;
     }
 
-    /* Mobile labels are plain sentence case, no tracking. */
+    /* Same caps treatment as desktop ("CHALLENGE WHALE 1 of 4", "OPTIONS"),
+       without the tracking. */
     .challenge-label,
     .options-label {
       position: static;
@@ -258,17 +259,12 @@
       letter-spacing: normal;
     }
 
-    .caps,
-    .options-label {
-      text-transform: none;
-    }
-
     .challenge-label {
       margin: 7px 19px 6px;
     }
 
+    /* Butts up against the target image — no dark band between them. */
     .options-group {
-      margin-top: 12px;
       padding-top: 4px;
       background: var(--panel);
     }
@@ -295,7 +291,7 @@
       align-self: flex-end;
       width: 180px;
       height: 48px;
-      margin: 57px 19px 0;
+      margin: 20px 19px 0;
       font-size: 16px;
     }
 
