@@ -129,7 +129,7 @@
 </script>
 
 <!-- 310 = top of the challenge screen's bottom-area panel in the comp. -->
-<Stage split={screen === 'challenge' ? 310 : null} fluid={screen !== 'attract'}>
+<Stage split={screen === 'challenge' ? 310 : null}>
   {#if screen === 'attract'}
     <Attract onBegin={() => { screen = 'challenge'; resetChallenge(); resetTimeout(); }} />
   {:else if screen === 'welcome'}

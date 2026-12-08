@@ -3,15 +3,14 @@
   // On desktop/kiosk, author at the comp's real pixel values and scale the
   // whole stage to fit the viewport — pixel-faithful to the comp.
   //
-  // Below the mobile breakpoint (see app.css) a `fluid` stage stops scaling and
+  // Below the mobile breakpoint (see app.css) the stage stops scaling and
   // becomes an ordinary scrolling page; the screens lay themselves out from the
-  // mobile frames. Attract is never fluid — it only runs unattended on a
-  // landscape screen.
+  // mobile frames.
   //
   // `split` is the y (in comp pixels) where the screen's dark header band meets
   // the panel below. The leftover space around a scaled stage continues those
   // two colors instead of showing black bars. Null = all header color.
-  let { split = null, fluid = true, children } = $props();
+  let { split = null, children } = $props();
 
   const W = 1920;
   const H = 1080;
@@ -31,7 +30,7 @@
 
 <svelte:window bind:innerWidth={vw} bind:innerHeight={vh} />
 
-<div class="viewport" class:fluid style="background:{bg};">
+<div class="viewport" style="background:{bg};">
   <div class="stage" style="--scale:{scale};">
     {@render children()}
   </div>
@@ -60,12 +59,12 @@
   }
 
   @media (max-width: 900px), (orientation: portrait) {
-    .viewport.fluid {
+    .viewport {
       height: auto;
       overflow: visible;
     }
 
-    .fluid .stage {
+    .stage {
       position: relative;
       top: auto;
       left: auto;

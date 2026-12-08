@@ -34,7 +34,7 @@
         src="{ASSETS_BASE}/{slug.name}.jpg"
         class="bg"
         class:active={i === currentIndex}
-        style="top:{slug.top};"
+        style="--top:{slug.top};"
         alt=""
       />
     {/each}
@@ -71,8 +71,11 @@
     overflow: hidden;
   }
 
+  /* Per-photo top offset arrives as a custom property rather than an inline
+     style, so the mobile layout below can ignore it. */
   .bg {
     position: absolute;
+    top: var(--top);
     left: 0.08%;
     width: 99.92%;
     height: 100%;
@@ -128,5 +131,50 @@
 
   .attract:hover .tap-plate {
     background: var(--btn-bg);
+  }
+
+  /* Mobile: same layout as WebWelcome's mobile frame — title, photo, then the
+     text box full width below the photo. The whole screen still starts the game. */
+  @media (max-width: 900px), (orientation: portrait) {
+    .attract {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+
+    h1 {
+      order: -1;
+      position: static;
+      padding: 15px 19px 24px;
+      font-size: 36px;
+      text-align: center;
+      white-space: normal;
+    }
+
+    .bg-frame {
+      position: relative;
+      top: auto;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 402 / 217;
+    }
+
+    /* The photos still cross-fade, stacked in the frame. */
+    .bg {
+      top: 0;
+      left: 0;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .tap-plate {
+      position: static;
+      width: auto;
+      gap: 12px;
+      padding: 14px 19px 15px;
+      font-size: 20px;
+      line-height: 24px;
+    }
   }
 </style>
